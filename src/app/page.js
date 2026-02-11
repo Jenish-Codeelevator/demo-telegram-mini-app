@@ -25,9 +25,13 @@ export default function Home() {
   }, []);
 
   const earnPoints = async () => {
+    if (!user) return;
+
     const res = await fetch("/api/earn", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ userId: user.id }),
     });
 

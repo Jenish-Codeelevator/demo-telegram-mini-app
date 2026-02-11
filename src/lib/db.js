@@ -13,6 +13,7 @@ export function getUser(id) {
 }
 
 export function addReferral(userId, referrerId) {
+  if (!referrerId) return;
   if (userId === referrerId) return;
 
   const user = getUser(userId);
